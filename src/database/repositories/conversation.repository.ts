@@ -1,4 +1,4 @@
-import { getSupabaseClient, type Database } from '@/lib/supabase';
+import { getSupabaseClient, type Database, type SupabaseClient } from '@/lib/supabase';
 import { DatabaseError, NotFoundError } from '@/lib/errors';
 import { createLogger } from '@/lib/logger';
 import type { Conversation, ConversationCreate, ConversationWithMessages } from '@/types';
@@ -6,8 +6,8 @@ import type { Conversation, ConversationCreate, ConversationWithMessages } from 
 const logger = createLogger('ConversationRepository');
 
 export class ConversationRepository {
-  private get db() {
-    return getSupabaseClient() as any;
+  private get db(): SupabaseClient<Database> {
+    return getSupabaseClient();
   }
 
   async findById(id: string, userId: string): Promise<Conversation> {

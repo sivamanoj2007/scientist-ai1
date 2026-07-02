@@ -1,4 +1,4 @@
-import { getSupabaseClient, type Database } from '@/lib/supabase';
+import { getSupabaseClient, type Database, type SupabaseClient } from '@/lib/supabase';
 import { DatabaseError, NotFoundError } from '@/lib/errors';
 import { createLogger } from '@/lib/logger';
 import type { Project, ProjectCreate, ProjectUpdate } from '@/types';
@@ -10,8 +10,8 @@ const logger = createLogger('ProjectRepository');
 // Business logic belongs in ProjectService, not here.
 
 export class ProjectRepository {
-  private get db() {
-    return getSupabaseClient() as any;
+  private get db(): SupabaseClient<Database> {
+    return getSupabaseClient();
   }
 
   async findById(id: string, userId: string): Promise<Project> {

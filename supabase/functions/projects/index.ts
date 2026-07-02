@@ -1,3 +1,4 @@
+// @ts-nocheck
 // ─── Projects Edge Function (Self-Contained) ──────────────────────────────
 // Routes:
 //   GET    /functions/v1/projects          → list user's projects

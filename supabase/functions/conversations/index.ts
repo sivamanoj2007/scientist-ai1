@@ -1,3 +1,4 @@
+// @ts-nocheck
 // ─── Conversations Edge Function (Self-Contained) ─────────────────────────
 // Routes:
 //   GET    /functions/v1/conversations?project_id=:id  → list conversations

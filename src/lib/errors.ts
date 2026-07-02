@@ -1,8 +1,10 @@
 // ─── Application Error Hierarchy ──────────────────────────────────────────
 // All custom errors extend AppError to allow unified catch handling.
 
+type CaptureStackTrace = (targetObject: object, constructorOpt?: new (...args: unknown[]) => Error) => void;
+
 type ErrorWithCaptureStackTrace = Error & {
-  captureStackTrace?: (targetObject: object, constructorOpt?: Function) => void;
+  captureStackTrace?: CaptureStackTrace;
 };
 
 export class AppError extends Error {

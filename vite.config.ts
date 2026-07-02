@@ -2,11 +2,16 @@ import { defineConfig, PluginOption } from "vite";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(async ({ mode }) => {
   const plugins: PluginOption[] = [];
 
   try {
-    const { enterProdPlugin, enterDevPlugin } = require('vite-plugin-enter-dev');
+    const pkg = await import('vite-plugin-enter-dev');
+    const { enterProdPlugin, enterDevPlugin } = pkg as {
+      enterProdPlugin: () => PluginOption[];
+      enterDevPlugin: () => PluginOption[];
+    };
+
     plugins.push(...enterProdPlugin());
     if (mode === 'development') {
       plugins.push(...enterDevPlugin());
